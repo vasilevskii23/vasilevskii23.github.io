@@ -10,20 +10,28 @@
   body{min-height:100dvh;display:grid;place-items:center;padding:28px 18px;background:
     radial-gradient(ellipse 70% 50% at 50% 20%, #1a1714 0%, transparent 55%), var(--bg);
     color:var(--fg);font:500 16px/1.4 system-ui,sans-serif}
-  .card{width:min(420px,100%);display:grid;gap:18px;text-align:center}
+  .card{width:min(480px,100%);display:grid;gap:18px;text-align:center}
   h1{font-size:22px;letter-spacing:.04em}
   p{color:var(--mute);font-size:14px}
   video{width:100%;border-radius:16px;background:#000;border:1px solid var(--line)}
   .btns{display:grid;gap:10px}
   a{display:block;text-decoration:none;color:var(--bg);background:var(--fg);border-radius:12px;padding:14px 16px;font-weight:700}
   a.secondary{background:transparent;color:var(--fg);border:1px solid var(--line)}
+  hr{border:none;border-top:1px solid var(--line);margin:4px 0}
 </style>
 </head>
 <body>
   <main class="card">
-    <h1>ALTER EGO — заставка</h1>
-    <p>Крутится по часовой · ~5.5 сек</p>
-    <video src="alter_ego_spin_intro.mp4" controls playsinline loop muted autoplay></video>
+    <h1>ALTER EGO — на нарезке</h1>
+    <p>0–5 с угол · 5–10 с рост на весь экран</p>
+    <video src="alter_ego_logo_on_cut.mp4" controls playsinline></video>
+    <div class="btns">
+      <a href="alter_ego_logo_on_cut.mp4" download>Скачать нарезку с логотипом</a>
+    </div>
+    <hr/>
+    <h1>Заставка spin</h1>
+    <p>Крутится вокруг оси · ~5.5 сек</p>
+    <video src="alter_ego_spin_intro.mp4" controls playsinline loop muted></video>
     <div class="btns">
       <a href="alter_ego_spin_intro.mp4" download>Скачать HD 1920×1080</a>
       <a class="secondary" href="alter_ego_spin_square.mp4" download>Скачать квадрат 1080×1080</a>
