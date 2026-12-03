@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Новый год 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0f1410;
+  --panel: #171e18;
+  --gold: #d4af37;
+  --gold-soft: #f0d78c;
+  --mist: #c8d2c4;
+  --line: rgba(212, 175, 55, 0.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: Manrope, sans-serif;
+  color: var(--mist);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.22), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(40, 80, 50, 0.35), transparent 50%),
+    linear-gradient(180deg, #121812 0%, var(--bg) 40%, #0a0e0b 100%);
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+header h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.04em;
+  color: var(--gold-soft);
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.35);
+}
+header p {
+  margin-top: 10px;
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+figure:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.55);
+}
+figure a { display: block; color: inherit; text-decoration: none; }
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+figcaption {
+  padding: 12px 14px 16px;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Новый год 2027</h1>
+      <p>Пять постеров в стиле новогоднего шоу</p>
+    </header>
+    <div class="grid">
+      <figure>
+        <a href="new-year-2027-girl.jpg" target="_blank" rel="noopener">
+          <img src="new-year-2027-girl.jpg" alt="Новый год 2027 — девочка в очках" loading="lazy"/>
+          <figcaption>Девочка в очках</figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="new-year-2027-woman.jpg" target="_blank" rel="noopener">
+          <img src="new-year-2027-woman.jpg" alt="Новый год 2027 — женщина в леопарде" loading="lazy"/>
+          <figcaption>Женщина в леопарде</figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="new-year-2027-mother-daughter.jpg" target="_blank" rel="noopener">
+          <img src="new-year-2027-mother-daughter.jpg" alt="Новый год 2027 — мама и дочь" loading="lazy"/>
+          <figcaption>Мама и дочь</figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="new-year-2027-bearded-man.jpg" target="_blank" rel="noopener">
+          <img src="new-year-2027-bearded-man.jpg" alt="Новый год 2027 — мужчина с бородой" loading="lazy"/>
+          <figcaption>Мужчина с бородой</figcaption>
+        </a>
+      </figure>
+      <figure>
+        <a href="new-year-2027-man-glasses.jpg" target="_blank" rel="noopener">
+          <img src="new-year-2027-man-glasses.jpg" alt="Новый год 2027 — мужчина в очках" loading="lazy"/>
+          <figcaption>Мужчина в очках</figcaption>
+        </a>
+      </figure>
+    </div>
+  </div>
+</body>
+</html>
