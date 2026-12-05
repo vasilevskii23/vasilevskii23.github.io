@@ -208,6 +208,72 @@ h1 {
 
 .singles .grid { margin-top: 8px; }
 
+.section-title {
+  margin: 36px 0 16px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.howto {
+  margin-top: 28px;
+  padding: 22px 20px 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(16, 16, 20, 0.7);
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.steps li::before {
+  content: counter(step);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(212, 185, 130, 0.08);
+}
+
+.steps strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.steps span { display: block; }
+
+.howto-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 12px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
 .notes {
   margin-top: 36px;
   padding: 24px;
@@ -262,8 +328,35 @@ h1 {
     <div class="grid" id="all"></div>
   </details>
 
+  <section class="howto" id="install">
+    <h2 class="section-title">Как поставить на iPhone</h2>
+    <ol class="steps">
+      <li>
+        <strong>Скачай отдельные иконки</strong>
+        <span>Открой блок «Отдельные файлы» выше, зажми нужную картинку → «Сохранить в Фото». Нужны именно <code>icon-*.jpg</code>, не лист.</span>
+      </li>
+      <li>
+        <strong>Открой «Команды»</strong>
+        <span>Приложение Shortcuts / Команды → вкладка «Команды» → «+».</span>
+      </li>
+      <li>
+        <strong>Добавь действие «Открыть приложение»</strong>
+        <span>Нажми «Добавить действие» → найди «Открыть приложение» → выбери, например, Telegram.</span>
+      </li>
+      <li>
+        <strong>Назначь иконку на домашний экран</strong>
+        <span>Справа сверху «…» / «Поделиться» → «На экран „Домой“» → нажми на иконку → «Выбрать фото» → возьми сохранённую иконку → задай имя (Telegram) → «Добавить».</span>
+      </li>
+      <li>
+        <strong>Убери старую иконку в папку</strong>
+        <span>Оригинальное приложение можно спрятать в папку или на другую страницу, чтобы на экране осталась только новая.</span>
+      </li>
+    </ol>
+    <p class="howto-note">Минус способа Apple: при открытии на секунду мелькает «Команды». Это ограничение iOS, не иконок. Полная замена системных иконок без Shortcuts возможна только через сторонние твики / Icon Themer (не App Store).</p>
+  </section>
+
   <section class="notes">
-    <p><strong>Главный файл:</strong> <code>icons/dark-glam/PACK-SHEET.jpg</code> — все 26 иконок на одной картинке. Отдельные JPG в той же папке — для Shortcuts / Icon Themer.</p>
+    <p><strong>Главный файл:</strong> <code>icons/dark-glam/PACK-SHEET.jpg</code> — все 26 иконок на одной картинке. Отдельные JPG в той же папке — для Shortcuts.</p>
   </section>
 </main>
 <script>
