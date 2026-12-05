@@ -3,22 +3,20 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SPB Night Grade — Спас на Крови</title>
+<title>Cyan Night Grade</title>
 <style>
   :root {
-    --bg: #07060c;
-    --card: #12101a;
-    --text: #f2efe8;
-    --muted: #9a9288;
-    --gold: #d4a24c;
-    --navy: #1c3a5a;
+    --bg: #020508;
+    --card: #0a1218;
+    --text: #d7f4ff;
+    --muted: #6a8a9a;
+    --cyan: #6ad4f0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     background:
-      radial-gradient(ellipse 70% 45% at 50% 0%, rgba(28,58,90,0.45), transparent 55%),
-      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(180,70,40,0.12), transparent 50%),
+      radial-gradient(ellipse 70% 45% at 50% 0%, rgba(40,120,160,0.28), transparent 55%),
       var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -36,10 +34,30 @@
     font-family: system-ui, sans-serif;
     font-size: 14px;
     line-height: 1.5;
-    max-width: 48ch;
+    max-width: 52ch;
+  }
+  .tabs {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+    font-family: system-ui, sans-serif;
+  }
+  .tabs button {
+    background: transparent;
+    border: 1px solid rgba(106,212,240,0.25);
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .tabs button.active {
+    color: var(--cyan);
+    border-color: rgba(106,212,240,0.65);
+    background: rgba(106,212,240,0.08);
   }
   .grid {
-    margin-top: 28px;
+    margin-top: 22px;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 14px;
@@ -56,7 +74,7 @@
   }
   a.card:hover {
     transform: translateY(-2px);
-    border-color: rgba(212,162,76,0.45);
+    border-color: rgba(106,212,240,0.45);
   }
   a.card img {
     width: 100%;
@@ -75,7 +93,7 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .meta strong { color: var(--gold); font-weight: 600; }
+  .meta strong { color: var(--cyan); font-weight: 600; }
   .contact {
     margin-top: 22px;
     border: 1px solid rgba(255,255,255,0.08);
@@ -87,24 +105,46 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>Ночной грейд · Спас на Крови</h1>
-    <p class="sub">12 кадров Петербурга, обработанных по референсу: глубокое небо, тёплые огни, холодные акценты, лёгкий bloom и виньетка. Нажмите — скачать web-версию.</p>
+    <h1>Cyan night grade</h1>
+    <p class="sub">Оригиналы через холодный cyan/black референс: crushed blacks, ледяные хайлайты, bloom. Нажмите — скачать.</p>
+    <div class="tabs">
+      <button type="button" class="active" data-set="cyan">Cyan</button>
+      <button type="button" data-set="spb">Спас на Крови</button>
+    </div>
     <div class="grid" id="grid"></div>
     <div class="contact">
-      <img src="output/contact_sheet.jpg" alt="Contact sheet"/>
+      <img id="sheet" src="output/cyan_contact_sheet.jpg" alt="Contact sheet"/>
     </div>
   </div>
   <script>
+    const sets = {
+      cyan: { prefix: 'cyan_night', sheet: 'output/cyan_contact_sheet.jpg' },
+      spb: { prefix: 'spb_night', sheet: 'output/contact_sheet.jpg' },
+    };
     const grid = document.getElementById('grid');
-    for (let i = 1; i <= 12; i++) {
-      const n = String(i).padStart(2, '0');
-      const a = document.createElement('a');
-      a.className = 'card' + (i === 11 ? ' wide' : '');
-      a.href = `output/spb_night_${n}_web.jpg`;
-      a.download = `spb_night_${n}.jpg`;
-      a.innerHTML = `<img src="output/spb_night_${n}_web.jpg" alt="Frame ${n}" loading="lazy"/><div class="meta"><strong>${n}</strong><span>web JPG</span></div>`;
-      grid.appendChild(a);
+    const sheet = document.getElementById('sheet');
+    function render(key) {
+      const { prefix, sheet: src } = sets[key];
+      grid.innerHTML = '';
+      sheet.src = src;
+      for (let i = 1; i <= 12; i++) {
+        const n = String(i).padStart(2, '0');
+        const a = document.createElement('a');
+        a.className = 'card' + (i === 11 ? ' wide' : '');
+        a.href = `output/${prefix}_${n}_web.jpg`;
+        a.download = `${prefix}_${n}.jpg`;
+        a.innerHTML = `<img src="output/${prefix}_${n}_web.jpg" alt="Frame ${n}" loading="lazy"/><div class="meta"><strong>${n}</strong><span>web JPG</span></div>`;
+        grid.appendChild(a);
+      }
     }
+    document.querySelectorAll('.tabs button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.set);
+      });
+    });
+    render('cyan');
   </script>
 </body>
 </html>
