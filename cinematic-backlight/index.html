@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0c0b12"/>
+<meta name="description" content="Серия макро: контровой свет и cinematic-обработка — glow, bloom, плёночное зерно"/>
+<title>Контровой свет · /cinematic</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0c0b12;
+  --bg2: #13121c;
+  --bg3: #1a192a;
+  --border: #252338;
+  --text: #ede9ff;
+  --text2: #8b82a0;
+  --text3: #4d4860;
+  --accent: #c9b8ff;
+  --warm: #e8b86d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Manrope, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(232,184,109,0.14), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 80%, rgba(80,40,90,0.18), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  line-height: 1.45;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px 64px;
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  animation: rise 0.55s ease both;
+}
+.brand {
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.9;
+}
+h1 {
+  font-size: clamp(28px, 7vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 10px;
+  max-width: 14ch;
+}
+.lead {
+  color: var(--text2);
+  font-size: 15px;
+  max-width: 38ch;
+  margin-top: 12px;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: rgba(19,18,28,0.85);
+  border-radius: 999px;
+  padding: 8px 12px;
+  transition: border-color 0.15s, color 0.15s;
+}
+.nav a:hover { color: var(--accent); border-color: rgba(201,184,255,0.45); }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 28px;
+  animation: rise 0.55s ease 0.08s both;
+}
+.chip {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--warm);
+  border: 1px solid rgba(232,184,109,0.28);
+  background: rgba(232,184,109,0.08);
+  border-radius: 999px;
+  padding: 7px 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 720px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .grid .shot:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 720px) {
+  .grid .shot:not(:first-child) img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+.shot {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  animation: rise 0.6s ease both;
+}
+.shot:nth-child(1) { animation-delay: 0.05s; }
+.shot:nth-child(2) { animation-delay: 0.1s; }
+.shot:nth-child(3) { animation-delay: 0.15s; }
+.shot:nth-child(4) { animation-delay: 0.2s; }
+.shot:nth-child(5) { animation-delay: 0.25s; }
+.shot:nth-child(6) { animation-delay: 0.3s; }
+.shot:nth-child(7) { animation-delay: 0.35s; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+  transition: transform 0.55s ease;
+}
+.shot:hover img { transform: scale(1.02); }
+.shot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(12,11,18,0.92);
+  border-top: 1px solid var(--border);
+}
+.shot-title {
+  font-family: "Courier Prime", monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text2);
+}
+.dl {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.dl:hover { text-decoration: underline; }
+
+.note {
+  margin-top: 28px;
+  color: var(--text3);
+  font-size: 13px;
+  max-width: 52ch;
+  animation: rise 0.55s ease 0.4s both;
+}
+.note a { color: var(--accent); text-decoration: none; }
+.note code {
+  font-family: "Courier Prime", monospace;
+  font-size: 12px;
+  color: var(--warm);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* lightbox */
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+  cursor: zoom-out;
+}
+.lb.open { display: flex; }
+.lb img {
+  max-width: min(96vw, 1200px);
+  max-height: 92vh;
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="brand">Плёнка · серия</div>
+      <h1>Контровой свет</h1>
+      <p class="lead">Макро амариллиса: свет сквозь лепестки, bloom и cinematic-грейд. Скачайте полный JPEG или откройте пресет в студии.</p>
+    </div>
+    <nav class="nav">
+      <a href="../studio.html">Студия</a>
+      <a href="../index.html">АКТЕРИЩЕ</a>
+    </nav>
+  </div>
+
+  <div class="meta">
+    <span class="chip">/cinematic</span>
+    <span class="chip">contre-jour</span>
+    <span class="chip">bloom · grain</span>
+    <span class="chip">7 кадров</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="note">
+    Обработка: тёплый spill в хайлайтах, мягкий film toe в тенях, halation по ярким зонам, виньетка и зерно.
+    Скрипт: <code>grade_backlight.py</code>. Тот же характер — фильтр <strong>Cine</strong> в <a href="../studio.html">Плёнке</a>.
+  </p>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""/></div>
+
+<script>
+const SHOTS = [
+  { id: "01", title: "Throat glow" },
+  { id: "02", title: "Stamen haze" },
+  { id: "03", title: "Bud rain" },
+  { id: "04", title: "Low-key core" },
+  { id: "05", title: "Green fire" },
+  { id: "06", title: "Droplet rim" },
+  { id: "07", title: "Candy stripe" },
+];
+
+const grid = document.getElementById("grid");
+const lb = document.getElementById("lb");
+const lbImg = lb.querySelector("img");
+
+for (const s of SHOTS) {
+  const art = document.createElement("article");
+  art.className = "shot";
+  art.innerHTML = `
+    <img src="output/cinematic_${s.id}_web.jpg" alt="${s.title}" loading="lazy" data-full="output/cinematic_${s.id}.jpg"/>
+    <div class="shot-bar">
+      <span class="shot-title">CINEMATIC_${s.id} · ${s.title}</span>
+      <a class="dl" href="output/cinematic_${s.id}.jpg" download>Скачать</a>
+    </div>`;
+  art.querySelector("img").addEventListener("click", (e) => {
+    lbImg.src = e.currentTarget.dataset.full;
+    lbImg.alt = s.title;
+    lb.classList.add("open");
+  });
+  grid.appendChild(art);
+}
+
+lb.addEventListener("click", () => {
+  lb.classList.remove("open");
+  lbImg.src = "";
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") lb.classList.remove("open");
+});
+</script>
+</body>
+</html>

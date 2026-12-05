@@ -403,7 +403,7 @@ input[type="range"]:disabled { opacity: 0.35; }
         <div class="control-val" id="grainVal">25</div>
       </div>
     </div>
-    <p class="hint">Не копия Esti/Prequel — свои алгоритмы. <a href="index.html">← АКТЕРИЩЕ</a> · <a href="ig.html">IG скачать</a></p>
+    <p class="hint">Не копия Esti/Prequel — свои алгоритмы. <a href="index.html">← АКТЕРИЩЕ</a> · <a href="ig.html">IG скачать</a> · <a href="cinematic-backlight/">Контровой /cinematic</a></p>
   </section>
 
   <div class="toast" id="toast"></div>
@@ -417,6 +417,7 @@ input[type="range"]:disabled { opacity: 0.35; }
     { id: "blurry", label: "Blurry" },
     { id: "edgy", label: "Edgy" },
     { id: "light", label: "Light" },
+    { id: "cine", label: "Cine" },
   ];
 
   const FILTERS = [
@@ -434,6 +435,9 @@ input[type="range"]:disabled { opacity: 0.35; }
     { id: "autumn", name: "Autumn", cat: "light", tint: [190,120,70] },
     { id: "sunlit", name: "Sunlit", cat: "light", tint: [230,190,120] },
     { id: "haze", name: "Haze", cat: "light", tint: [170,175,180] },
+    { id: "cinematic", name: "Cinema", cat: "cine", tint: [210,160,90] },
+    { id: "contre", name: "Contre", cat: "cine", tint: [230,200,120] },
+    { id: "halation", name: "Halation", cat: "cine", tint: [240,190,140] },
   ];
 
   const els = {
@@ -623,6 +627,43 @@ input[type="range"]:disabled { opacity: 0.35; }
           nb = lerp(b, 210, 0.3) + 10;
           break;
         }
+        case "cinematic": {
+          // Teal-ish shadows, warm translucent highlights, film contrast
+          const sw = Math.max(0, 1 - lum / 110);
+          const hi = Math.max(0, (lum - 140) / 115);
+          nr = (r - 128) * 1.16 + 128 + hi * 22 - sw * 6;
+          ng = (g0 - 128) * 1.1 + 128 + hi * 10 + sw * 4;
+          nb = (b - 128) * 1.12 + 128 - hi * 14 + sw * 18;
+          // Soft toe lift
+          nr = lerp(28, nr, 0.94);
+          ng = lerp(30, ng, 0.94);
+          nb = lerp(36, nb, 0.94);
+          break;
+        }
+        case "contre": {
+          // Backlight push: warm spill on brights, protect glow, cool fill
+          const hi2 = Math.max(0, (lum - 120) / 135);
+          const lo = Math.max(0, 1 - lum / 100);
+          nr = r * 1.08 + hi2 * 28 + 6;
+          ng = g0 * 1.04 + hi2 * 14 + 4;
+          nb = b * 0.92 - hi2 * 10 + lo * 12;
+          // Lift mid translucency
+          if (lum > 90 && lum < 200) {
+            nr = lerp(nr, 255, 0.06);
+            ng = lerp(ng, 240, 0.05);
+          }
+          break;
+        }
+        case "halation": {
+          // Pro-Mist bloom approximation: lift + warm haze on highlights
+          nr = lerp(r, 255, 0.16) + 14;
+          ng = lerp(g0, 235, 0.12) + 10;
+          nb = lerp(b, 210, 0.08) + 4;
+          const m3 = (nr + ng + nb) / 3;
+          nr = lerp(nr, m3, 0.1);
+          ng = lerp(ng, m3, 0.08);
+          break;
+        }
         default:
           nr = r; ng = g0; nb = b;
       }
@@ -652,9 +693,9 @@ input[type="range"]:disabled { opacity: 0.35; }
       out[i + 2] = clamp(nb);
     }
 
-    // Soft blur pass for blurry category filters (cheap box blur mix)
-    if ((id === "muse" || id === "softglow" || id === "haze") && t > 0.2) {
-      softBlurMix(out, data, w, h, 0.35 * t);
+    // Soft blur pass for blurry / cine bloom filters (cheap box blur mix)
+    if ((id === "muse" || id === "softglow" || id === "haze" || id === "halation" || id === "contre") && t > 0.2) {
+      softBlurMix(out, data, w, h, (id === "halation" ? 0.48 : 0.35) * t);
     }
 
     return out;
