@@ -1,0 +1,4 @@
+# Keep originals out of git; reference + outputs are enough to reproduce look
+input/source_*.jpg
+__pycache__/
+*.pyc
