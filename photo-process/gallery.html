@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Christmas Cinematic Grade</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #07060c;
+    --card: #12101a;
+    --text: #f3ebe0;
+    --muted: #8a7f74;
+    --gold: #d4a45a;
+    --ice: #7eb8d4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Manrope, system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse 75% 50% at 50% -10%, rgba(212,164,90,0.18), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(60,100,140,0.16), transparent 50%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 28px 18px 64px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .sub {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+    max-width: 54ch;
+  }
+  .tabs {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+  }
+  .tabs button {
+    background: transparent;
+    border: 1px solid rgba(212,164,90,0.28);
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 600;
+  }
+  .tabs button.active {
+    color: var(--gold);
+    border-color: rgba(212,164,90,0.7);
+    background: rgba(212,164,90,0.08);
+  }
+  .grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  a.card {
+    display: block;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(212,164,90,0.45);
+  }
+  a.card img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    background: #000;
+  }
+  a.card.wide img { aspect-ratio: 2.39 / 1; }
+  .meta {
+    padding: 10px 12px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .meta strong { color: var(--gold); font-weight: 700; }
+  .contact {
+    margin-top: 22px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .contact img { width: 100%; display: block; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Christmas cinematic</h1>
+    <p class="sub">11 ночных кадров СПб: navy-тени, amber-гирлянды, ice-LED bloom, grain и виньетка. Нажмите — скачать.</p>
+    <div class="tabs">
+      <button type="button" class="active" data-set="full">Full</button>
+      <button type="button" data-set="cinema">2.39:1 Cinema</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="contact">
+      <img id="sheet" src="output/xmas_contact_sheet.jpg" alt="Contact sheet"/>
+    </div>
+  </div>
+  <script>
+    const COUNT = 11;
+    const grid = document.getElementById('grid');
+    const sheet = document.getElementById('sheet');
+    function render(mode) {
+      grid.innerHTML = '';
+      sheet.src = 'output/xmas_contact_sheet.jpg';
+      for (let i = 1; i <= COUNT; i++) {
+        const n = String(i).padStart(2, '0');
+        const a = document.createElement('a');
+        const isWide = mode === 'cinema' || i === 10;
+        a.className = 'card' + (isWide && mode === 'cinema' ? ' wide' : '');
+        const file = mode === 'cinema'
+          ? `output/xmas_cine_${n}_cinema.jpg`
+          : `output/xmas_cine_${n}_web.jpg`;
+        a.href = file;
+        a.download = mode === 'cinema' ? `xmas_cine_${n}_cinema.jpg` : `xmas_cine_${n}.jpg`;
+        a.innerHTML = `<img src="${file}" alt="Frame ${n}" loading="lazy"/><div class="meta"><strong>${n}</strong><span>${mode === 'cinema' ? '2.39:1' : 'web JPG'}</span></div>`;
+        grid.appendChild(a);
+      }
+    }
+    document.querySelectorAll('.tabs button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.set);
+      });
+    });
+    render('full');
+  </script>
+</body>
+</html>
