@@ -3,3 +3,7 @@ input/source_*.jpg
 __pycache__/
 *.pyc
 .DS_Store
+
+yolov8n.pt
+*.pt
+runs/
