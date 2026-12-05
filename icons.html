@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dark Glam Icon Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #070709;
+  --bg-elevated: #101014;
+  --panel: rgba(18, 18, 22, 0.72);
+  --line: rgba(212, 185, 130, 0.18);
+  --text: #f4efe6;
+  --muted: #9a948a;
+  --gold: #d4b982;
+  --gold-soft: #b89a68;
+  --chrome: #c9cdd3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Manrope, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 185, 130, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(90, 100, 120, 0.15), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 0% 80%, rgba(60, 55, 45, 0.25), transparent 45%),
+    linear-gradient(180deg, #0a0a0d 0%, #070709 40%, #0c0b0a 100%);
+  background-attachment: fixed;
+}
+
+.noise {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+}
+
+.hero {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 42px;
+  animation: rise 0.8s ease both;
+}
+
+.eyebrow {
+  color: var(--gold-soft);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.lede {
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: rgba(212, 185, 130, 0.06);
+  color: var(--chrome);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 16px 14px 14px;
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  animation: rise 0.7s ease both;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 185, 130, 0.4);
+  background: rgba(24, 24, 28, 0.9);
+}
+
+.card:nth-child(1) { animation-delay: 0.02s; }
+.card:nth-child(2) { animation-delay: 0.04s; }
+.card:nth-child(3) { animation-delay: 0.06s; }
+.card:nth-child(4) { animation-delay: 0.08s; }
+.card:nth-child(5) { animation-delay: 0.1s; }
+.card:nth-child(6) { animation-delay: 0.12s; }
+.card:nth-child(7) { animation-delay: 0.14s; }
+.card:nth-child(8) { animation-delay: 0.16s; }
+
+.icon {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  display: block;
+  object-fit: cover;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.name {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.file {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.pack {
+  margin: 8px 0 36px;
+  animation: rise 0.8s ease both;
+  animation-delay: 0.08s;
+}
+
+.pack-link { display: block; }
+
+.pack-sheet {
+  width: 100%;
+  display: block;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  background: #0a0a0c;
+}
+
+.pack-caption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.pack-caption a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 185, 130, 0.35);
+}
+
+.singles {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px 18px;
+  background: rgba(16, 16, 20, 0.55);
+}
+
+.singles summary {
+  cursor: pointer;
+  color: var(--chrome);
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  padding: 6px 2px 12px;
+}
+
+.singles summary::-webkit-details-marker { display: none; }
+
+.singles[open] summary { color: var(--gold); }
+
+.singles .grid { margin-top: 8px; }
+
+.section-title {
+  margin: 36px 0 16px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.howto {
+  margin-top: 28px;
+  padding: 22px 20px 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(16, 16, 20, 0.7);
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.steps li::before {
+  content: counter(step);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(212, 185, 130, 0.08);
+}
+
+.steps strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.steps span { display: block; }
+
+.howto-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 12px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
+.notes {
+  margin-top: 36px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(16, 16, 20, 0.7);
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.notes strong {
+  color: var(--chrome);
+  font-weight: 600;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .wrap { padding-top: 28px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { border-radius: 18px; padding: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Icon Pack · Dark Glam Strict</p>
+    <h1>Единый набор<br/>иконок</h1>
+    <p class="lede">Весь набор — одним листом. Тёмный гламурный стиль: один материал, одно освещение, один ракурс. Ниже — общий PACK-SHEET; отдельные файлы нужны только если ставите иконки по одной.</p>
+    <div class="meta">
+      <span class="chip">1 лист · 26 иконок</span>
+      <span class="chip">Black titanium + chrome</span>
+      <span class="chip">PACK-SHEET.jpg</span>
+    </div>
+  </header>
+
+  <section class="pack">
+    <a class="pack-link" href="icons/dark-glam/PACK-SHEET.jpg" download>
+      <img class="pack-sheet" src="icons/dark-glam/PACK-SHEET.jpg" alt="Dark Glam Strict — весь набор на одном листе"/>
+    </a>
+    <p class="pack-caption">Скачать цельный лист: <a href="icons/dark-glam/PACK-SHEET.jpg" download>PACK-SHEET.jpg</a> · постер: <a href="icons/dark-glam/PACK-POSTER.jpg" download>PACK-POSTER.jpg</a></p>
+  </section>
+
+  <details class="singles">
+    <summary>Отдельные файлы для установки на приложения</summary>
+    <div class="grid" id="all"></div>
+  </details>
+
+  <section class="howto" id="install">
+    <h2 class="section-title">Как поставить на iPhone</h2>
+    <ol class="steps">
+      <li>
+        <strong>Скачай отдельные иконки</strong>
+        <span>Открой блок «Отдельные файлы» выше, зажми нужную картинку → «Сохранить в Фото». Нужны именно <code>icon-*.jpg</code>, не лист.</span>
+      </li>
+      <li>
+        <strong>Открой «Команды»</strong>
+        <span>Приложение Shortcuts / Команды → вкладка «Команды» → «+».</span>
+      </li>
+      <li>
+        <strong>Добавь действие «Открыть приложение»</strong>
+        <span>Нажми «Добавить действие» → найди «Открыть приложение» → выбери, например, Telegram.</span>
+      </li>
+      <li>
+        <strong>Назначь иконку на домашний экран</strong>
+        <span>Справа сверху «…» / «Поделиться» → «На экран „Домой“» → нажми на иконку → «Выбрать фото» → возьми сохранённую иконку → задай имя (Telegram) → «Добавить».</span>
+      </li>
+      <li>
+        <strong>Убери старую иконку в папку</strong>
+        <span>Оригинальное приложение можно спрятать в папку или на другую страницу, чтобы на экране осталась только новая.</span>
+      </li>
+    </ol>
+    <p class="howto-note">Минус способа Apple: при открытии на секунду мелькает «Команды». Это ограничение iOS, не иконок. Полная замена системных иконок без Shortcuts возможна только через сторонние твики / Icon Themer (не App Store).</p>
+  </section>
+
+  <section class="notes">
+    <p><strong>Главный файл:</strong> <code>icons/dark-glam/PACK-SHEET.jpg</code> — все 26 иконок на одной картинке. Отдельные JPG в той же папке — для Shortcuts.</p>
+  </section>
+</main>
+<script>
+const all = [
+  ["Сообщения", "icon-messages.jpg"],
+  ["Настройки", "icon-settings.jpg"],
+  ["Почта", "icon-mail.jpg"],
+  ["Камера", "icon-camera.jpg"],
+  ["Карты", "icon-maps.jpg"],
+  ["2ГИС", "icon-2gis.jpg"],
+  ["Заметки", "icon-notes.jpg"],
+  ["Фото", "icon-photos.jpg"],
+  ["App Store", "icon-appstore.jpg"],
+  ["Календарь", "icon-calendar.jpg"],
+  ["Safari", "icon-safari.jpg"],
+  ["VPN", "icon-vpn.jpg"],
+  ["VK", "icon-vk.jpg"],
+  ["Facebook", "icon-facebook.jpg"],
+  ["WhatsApp", "icon-whatsapp.jpg"],
+  ["MAX", "icon-max.jpg"],
+  ["Telegram", "icon-telegram.jpg"],
+  ["Instagram", "icon-instagram.jpg"],
+  ["Threads", "icon-threads.jpg"],
+  ["Я.Музыка", "icon-yandex-music.jpg"],
+  ["Яндекс Книги", "icon-yandex-books.jpg"],
+  ["Яндекс Браузер", "icon-yandex-browser.jpg"],
+  ["Музыка", "icon-music.jpg"],
+  ["Chrome", "icon-chrome.jpg"],
+  ["Телефон", "icon-phone.jpg"],
+  ["Часы", "icon-clock.jpg"],
+];
+document.getElementById("all").innerHTML = all.map(([name, file]) => `
+  <article class="card">
+    <img class="icon" src="icons/dark-glam/${file}" alt="${name}" loading="lazy"/>
+    <div class="name">${name}</div>
+    <div class="file">${file}</div>
+  </article>
+`).join("");
+</script>
+</body>
+</html>
