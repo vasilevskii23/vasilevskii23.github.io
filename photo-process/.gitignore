@@ -1,0 +1,5 @@
+# Keep originals out of git; outputs + script reproduce the look
+input/source_*.jpg
+__pycache__/
+*.pyc
+.DS_Store
