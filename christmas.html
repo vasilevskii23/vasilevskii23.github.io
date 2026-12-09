@@ -44,7 +44,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: 62% 12%;
   display: block;
   transform: scale(1.04);
 }
@@ -101,19 +101,24 @@ body {
 }
 .brand {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(3.2rem, 10vw, 5.6rem);
+  font-size: clamp(2.05rem, 9.2vw, 5.6rem);
   font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: 0.02em;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
   color: var(--snow);
   margin-bottom: 14px;
   text-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  white-space: nowrap;
+  max-width: 100%;
 }
 .brand span {
   display: block;
   font-style: italic;
   font-weight: 600;
+  font-size: 0.7em;
   color: var(--champagne);
+  letter-spacing: 0.01em;
+  white-space: normal;
 }
 .headline {
   font-size: clamp(1.05rem, 2.6vw, 1.25rem);
@@ -231,11 +236,17 @@ body {
 }
 
 @media (max-width: 720px) {
+  .hero-copy {
+    width: 100%;
+    padding: 24px 18px 36px;
+  }
   .hero-veil {
     background:
-      linear-gradient(180deg, rgba(7,9,15,0.25) 0%, rgba(7,9,15,0.2) 42%, rgba(7,9,15,0.88) 100%);
+      linear-gradient(180deg, rgba(7,9,15,0.22) 0%, rgba(7,9,15,0.18) 40%, rgba(7,9,15,0.9) 100%);
   }
-  .hero-media img { object-position: center 12%; }
+  .hero-media img { object-position: center top; }
+  .brand { font-size: clamp(1.9rem, 8.8vw, 2.45rem); }
+  .brand span { font-size: 0.66em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
