@@ -175,7 +175,7 @@ body {
   gap: 18px;
 }
 @media (min-width: 720px) {
-  .compare { grid-template-columns: 1fr 1.35fr; align-items: stretch; }
+  .compare { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
 }
 .shot {
   background: var(--black);
@@ -239,11 +239,15 @@ body {
 
 <section class="section" id="compare">
   <h2>Референс → Editorial</h2>
-  <p>Лицо, глаза, нос, губы, челюсть, борода и фирменные завитки усов сохранены один в один с исходного портрета. Сюжет — surrealist haute couture в духе Inter Milan.</p>
+  <p>Лицо и усы — с вашего портрета. Композиция, свет, рога, телёнок и couture Inter — по стилевому референсу.</p>
   <div class="compare">
     <figure class="shot">
-      <img src="reference.jpg" alt="Исходный портрет-референс" loading="lazy"/>
-      <figcaption class="cap">Исходник</figcaption>
+      <img src="reference.jpg" alt="Портрет для идентичности" loading="lazy"/>
+      <figcaption class="cap">Внешность</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="style-reference.jpg" alt="Стилевой референс композиции" loading="lazy"/>
+      <figcaption class="cap">Стиль</figcaption>
     </figure>
     <figure class="shot">
       <img src="editorial.jpg" alt="Готовый editorial-кадр" loading="lazy"/>
