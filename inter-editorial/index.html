@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#1a3a8a"/>
+<meta name="description" content="Surreal fine-art editorial: Inter Milan couture, bull horns, pink calf — портрет Василевского"/>
+<title>Nerazzurri Bull — Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --sky: #5eb0e8;
+  --royal: #0019a8;
+  --ink: #0a0c12;
+  --black: #111318;
+  --pink: #f2a8c4;
+  --paper: #e8f4fc;
+  --mute: #4a6070;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(94,176,232,0.55), transparent 58%),
+    radial-gradient(ellipse 50% 40% at 100% 80%, rgba(242,168,196,0.18), transparent 50%),
+    linear-gradient(180deg, #c8e6f7 0%, var(--paper) 42%, #dceaf4 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 50;
+}
+.hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100vh;
+  display: grid;
+  align-content: space-between;
+  overflow: hidden;
+  background: #4aa0d8;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+  animation: settle 1.1s ease both;
+}
+@media (min-width: 900px) {
+  .hero {
+    min-height: max(100vh, 118vw);
+  }
+  .hero-media img { object-position: center 38%; }
+}
+@keyframes settle {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: none; }
+}
+.hero-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.35);
+}
+.hero-top .mark {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero-top a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 28px 22px 34px;
+  background: linear-gradient(180deg, transparent, rgba(8,10,16,0.78) 42%, rgba(8,10,16,0.92));
+  color: #f4f8fc;
+  animation: rise 0.75s ease 0.12s both;
+}
+.hero-copy-inner { max-width: 980px; margin: 0 auto; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.brand {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(36px, 9vw, 72px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.brand em { font-style: normal; color: var(--pink); }
+.tagline {
+  max-width: 36ch;
+  font-size: clamp(14px, 2.2vw, 17px);
+  line-height: 1.4;
+  color: rgba(244,248,252,0.88);
+  margin-bottom: 14px;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.cta:active { transform: scale(0.98); opacity: 0.9; }
+.cta-main { background: #fff; color: var(--royal); }
+.cta-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.45);
+}
+.section {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 22px 64px;
+}
+.section h2 {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(26px, 5vw, 36px);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--royal);
+}
+.section p {
+  max-width: 42rem;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--mute);
+  margin-bottom: 28px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 720px) {
+  .compare { grid-template-columns: 1fr 1.35fr; align-items: stretch; }
+}
+.shot {
+  background: var(--black);
+  overflow: hidden;
+  animation: rise 0.7s ease both;
+}
+.shot:nth-child(2) { animation-delay: 0.12s; }
+.shot img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.55s ease;
+}
+.shot:hover img { transform: scale(1.03); }
+.cap {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 22px 40px;
+  font-size: 12px;
+  color: var(--mute);
+  border-top: 1px solid rgba(0,25,168,0.12);
+  padding-top: 18px;
+}
+@media (max-width: 719px) {
+  .hero-media img { object-position: center 32%; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<section class="hero" aria-label="Главный кадр">
+  <div class="hero-media">
+    <img src="editorial.jpg" alt="Surreal Inter Milan editorial: Василевский с розовым телёнком и бычьими рогами" width="864" height="1152"/>
+  </div>
+  <header class="hero-top">
+    <div class="mark">Vasilevskii · Editorial</div>
+    <a href="../index.html">← АКТЕРИЩЕ</a>
+  </header>
+  <div class="hero-copy">
+    <div class="hero-copy-inner">
+      <h1 class="brand">Nerazzurri<br/><em>Bull</em></h1>
+      <p class="tagline">Fine-art editorial: couture Inter, рога быка и розовый телёнок — по вашей внешности.</p>
+      <div class="cta-row">
+        <a class="cta cta-main" href="editorial.jpg" download="nerazzurri-bull-editorial.jpg">Скачать кадр</a>
+        <a class="cta cta-ghost" href="#compare">Референс</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="compare">
+  <h2>Референс → Editorial</h2>
+  <p>Лицо, глаза, нос, губы, челюсть, борода и фирменные завитки усов сохранены один в один с исходного портрета. Сюжет — surrealist haute couture в духе Inter Milan.</p>
+  <div class="compare">
+    <figure class="shot">
+      <img src="reference.jpg" alt="Исходный портрет-референс" loading="lazy"/>
+      <figcaption class="cap">Исходник</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="editorial.jpg" alt="Готовый editorial-кадр" loading="lazy"/>
+      <figcaption class="cap">Результат</figcaption>
+    </figure>
+  </div>
+</section>
+
+<p class="footer">Medium-format editorial · sky blue seamless · vasilevskii23.github.io/inter-editorial/</p>
+</body>
+</html>
