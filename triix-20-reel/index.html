@@ -1,0 +1,246 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"num","type":"string","label":"Number","default":"20"},
+    {"id":"years","type":"string","label":"Years label","default":"ЛЕТ"},
+    {"id":"happy","type":"string","label":"Happy line","default":"Счастливые люди"},
+    {"id":"brand","type":"string","label":"Brand","default":"Триикс Медиа"},
+    {"id":"endYears","type":"string","label":"End years","default":"20 лет"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #12100e;
+        --ink: #f4efe6;
+        --accent: #c9a46a;
+        --font-display: Oswald, sans-serif;
+        --font-body: Montserrat, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="28"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div
+        id="energy"
+        class="clip"
+        data-composition-id="energy"
+        data-composition-src="compositions/energy.html"
+        data-start="0"
+        data-duration="10"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="people"
+        class="clip"
+        data-composition-id="people"
+        data-composition-src="compositions/people.html"
+        data-start="10"
+        data-duration="10"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="finale"
+        class="clip"
+        data-composition-id="finale"
+        data-composition-src="compositions/finale.html"
+        data-start="20"
+        data-duration="8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <audio
+        id="bgm"
+        class="clip"
+        src="assets/music/bgm.mp3"
+        data-start="0"
+        data-duration="28"
+        data-media-start="0"
+        data-track-index="2"
+        data-volume="0.55"
+        data-fade-in="0.05"
+        data-fade-out="1.4"
+      ></audio>
+
+      <audio
+        id="sfx-impact"
+        class="clip"
+        src="assets/sfx/impact.mp3"
+        data-start="0.49"
+        data-duration="1.2"
+        data-media-start="0"
+        data-track-index="3"
+        data-volume="0.7"
+        data-fade-out="0.4"
+      ></audio>
+
+      <audio
+        id="sfx-whoosh-1"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="1.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfx-whoosh-2"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="3.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.5"
+      ></audio>
+      <audio
+        id="sfx-whoosh-3"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="5.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfx-whoosh-4"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="7.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.5"
+      ></audio>
+      <audio
+        id="sfx-whoosh-5"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="9.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfx-whoosh-6"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="11.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.5"
+      ></audio>
+      <audio
+        id="sfx-whoosh-7"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="13.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfx-whoosh-8"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="15.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.5"
+      ></audio>
+      <audio
+        id="sfx-whoosh-9"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="17.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfx-whoosh-10"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="19.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.5"
+      ></audio>
+      <audio
+        id="sfx-whoosh-11"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="22.47"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.55"
+      ></audio>
+      <audio
+        id="sfx-whoosh-12"
+        class="clip"
+        src="assets/sfx/whoosh-short.mp3"
+        data-start="24.97"
+        data-duration="0.55"
+        data-track-index="3"
+        data-volume="0.6"
+      ></audio>
+
+      <audio
+        id="sfx-riser"
+        class="clip"
+        src="assets/sfx/riser.mp3"
+        data-start="21.53"
+        data-duration="6.47"
+        data-media-start="0"
+        data-track-index="4"
+        data-volume="0.45"
+        data-fade-out="0.8"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #12100e;
+    }
+    .shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .frame {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      will-change: transform, filter;
+    }
+    .photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      will-change: transform;
+    }
+    .photo.portrait {
+      object-position: center 20%;
+    }
+    .title-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0 120px 96px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .title-20 {
+      font-family: Oswald, sans-serif;
+      font-weight: 700;
+      font-size: 168px;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: #c9a46a;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+    .title-sub {
+      font-family: Montserrat, sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #c9a46a;
+      margin-left: 28px;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+    }
+    .title-row {
+      display: flex;
+      align-items: flex-end;
+      padding: 18px 28px 14px;
+      background: rgba(10, 8, 6, 0.55);
+      border-radius: 4px;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(10, 8, 6, 0.42) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+  <div id="root" data-composition-id="energy" data-width="1920" data-height="1080" data-layout-allow-overflow>
+    <div class="vignette"></div>
+
+    <div id="e-shot-06" class="clip shot" data-start="0" data-duration="2.05" data-track-index="0" data-beat="hook" style="z-index: 1">
+      <div class="frame" id="e-frame-06">
+        <img class="photo" id="e-photo-06" src="assets/06-point-camera.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="e-title" class="clip title-wrap" data-start="0.35" data-duration="1.6" data-track-index="1" style="z-index: 21">
+      <div class="title-row" id="e-title-row">
+        <div class="title-20" data-var-text="num">20</div>
+        <div class="title-sub" data-var-text="years">ЛЕТ</div>
+      </div>
+    </div>
+
+    <div id="e-shot-05" class="clip shot" data-start="2" data-duration="2.05" data-track-index="0" data-beat="rock" style="z-index: 2">
+      <div class="frame" id="e-frame-05">
+        <img class="photo" id="e-photo-05" src="assets/05-rock-tongues.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="e-shot-04" class="clip shot" data-start="4" data-duration="2.05" data-track-index="0" style="z-index: 3">
+      <div class="frame" id="e-frame-04">
+        <img class="photo" id="e-photo-04" src="assets/04-rock-duo.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="e-shot-02" class="clip shot" data-start="6" data-duration="2.05" data-track-index="0" data-beat="lift" style="z-index: 4">
+      <div class="frame" id="e-frame-02">
+        <img class="photo portrait" id="e-photo-02" src="assets/02-lift-full.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="e-shot-07" class="clip shot" data-start="8" data-duration="2.05" data-track-index="0" style="z-index: 5">
+      <div class="frame" id="e-frame-07">
+        <img class="photo" id="e-photo-07" src="assets/07-duckface.jpg" alt="" />
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function whipIn(frame, t, fromX) {
+      tl.fromTo(
+        frame,
+        { x: fromX, filter: "blur(10px)" },
+        { x: 0, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+        t,
+      );
+    }
+
+    function burn(photo, t, dur, toScale, toX) {
+      tl.fromTo(
+        photo,
+        { scale: 1.02, x: 0 },
+        { scale: toScale, x: toX, duration: dur, ease: "none" },
+        t,
+      );
+    }
+
+    whipIn("#e-frame-06", 0, 160);
+    tl.fromTo(
+      "#e-photo-06",
+      { scale: 1.02, x: 0 },
+      { scale: 1.16, x: -12, duration: 0.48, ease: "power3.out" },
+      0,
+    );
+    tl.to("#e-photo-06", { scale: 1.2, x: -20, duration: 1.5, ease: "none" }, 0.48);
+
+    tl.fromTo(
+      "#e-title-row",
+      { opacity: 0, filter: "blur(8px)", scale: 1.08 },
+      { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.2, ease: "power4.out" },
+      0.35,
+    );
+    tl.to("#e-title-row", { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, 1.75);
+
+    whipIn("#e-frame-05", 2, -180);
+    burn("#e-photo-05", 2, 2.0, 1.1, 22);
+
+    whipIn("#e-frame-04", 4, 200);
+    burn("#e-photo-04", 4, 2.0, 1.12, -24);
+
+    whipIn("#e-frame-02", 6, -160);
+    burn("#e-photo-02", 6, 2.0, 1.16, 0);
+
+    whipIn("#e-frame-07", 8, 170);
+    burn("#e-photo-07", 8, 2.0, 1.1, -16);
+
+    window.__timelines["energy"] = tl;
+  </script>
+</template>
