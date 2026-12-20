@@ -1,8 +1,9 @@
 node_modules/
 .hyperframes/
 .transcode-cache/
-dist/
 out/
 .media/
 *.mov
 .DS_Store
+!dist/
+!dist/*.mp4
