@@ -1,0 +1,136 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #12100e;
+    }
+    .shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .frame {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      will-change: transform, filter;
+    }
+    .photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      will-change: transform;
+    }
+    .photo.portrait {
+      object-position: center 18%;
+    }
+    .caption {
+      position: absolute;
+      left: 120px;
+      bottom: 100px;
+      z-index: 20;
+      font-family: Oswald, sans-serif;
+      font-weight: 700;
+      font-size: 72px;
+      letter-spacing: -0.02em;
+      color: #f4efe6;
+      text-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 50%, rgba(10, 8, 6, 0.4) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+  <div id="root" data-composition-id="people" data-width="1920" data-height="1080" data-layout-allow-overflow>
+    <div class="vignette"></div>
+
+    <div id="p-shot-01" class="clip shot" data-start="0" data-duration="2.05" data-track-index="0" data-beat="trio" style="z-index: 1">
+      <div class="frame" id="p-frame-01">
+        <img class="photo" id="p-photo-01" src="assets/01-trio-press.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="p-caption" class="clip caption" data-start="0.25" data-duration="1.7" data-track-index="1" data-var-text="happy" style="z-index: 21">
+      Счастливые люди
+    </div>
+
+    <div id="p-shot-03" class="clip shot" data-start="2" data-duration="2.05" data-track-index="0" style="z-index: 2">
+      <div class="frame" id="p-frame-03">
+        <img class="photo" id="p-photo-03" src="assets/03-group-four.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="p-shot-08" class="clip shot" data-start="4" data-duration="2.05" data-track-index="0" data-beat="carpet" style="z-index: 3">
+      <div class="frame" id="p-frame-08">
+        <img class="photo portrait" id="p-photo-08" src="assets/08-four-carpet.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="p-shot-09" class="clip shot" data-start="6" data-duration="2.05" data-track-index="0" style="z-index: 4">
+      <div class="frame" id="p-frame-09">
+        <img class="photo" id="p-photo-09" src="assets/09-trio-warm.jpg" alt="" />
+      </div>
+    </div>
+
+    <div id="p-shot-12" class="clip shot" data-start="8" data-duration="2.05" data-track-index="0" style="z-index: 5">
+      <div class="frame" id="p-frame-12">
+        <img class="photo" id="p-photo-12" src="assets/12-selfie-meta.jpg" alt="" />
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function whipIn(frame, t, fromX) {
+      tl.fromTo(
+        frame,
+        { x: fromX, filter: "blur(10px)" },
+        { x: 0, filter: "blur(0px)", duration: 0.22, ease: "power4.out" },
+        t,
+      );
+    }
+
+    function burn(photo, t, dur, toScale, toX) {
+      tl.fromTo(
+        photo,
+        { scale: 1.02, x: 0 },
+        { scale: toScale, x: toX, duration: dur, ease: "none" },
+        t,
+      );
+    }
+
+    whipIn("#p-frame-01", 0, -170);
+    burn("#p-photo-01", 0, 2.0, 1.1, 20);
+
+    tl.fromTo(
+      "#p-caption",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" },
+      0.25,
+    );
+    tl.to("#p-caption", { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, 1.75);
+
+    whipIn("#p-frame-03", 2, 190);
+    burn("#p-photo-03", 2, 2.0, 1.12, -18);
+
+    whipIn("#p-frame-08", 4, -160);
+    burn("#p-photo-08", 4, 2.0, 1.14, 0);
+
+    whipIn("#p-frame-09", 6, 180);
+    burn("#p-photo-09", 6, 2.0, 1.1, -14);
+
+    whipIn("#p-frame-12", 8, -150);
+    burn("#p-photo-12", 8, 2.0, 1.12, 16);
+
+    window.__timelines["people"] = tl;
+  </script>
+</template>
