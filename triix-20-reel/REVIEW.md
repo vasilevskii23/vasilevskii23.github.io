@@ -16,4 +16,4 @@
 - Weakest shot: stage wide (landscape source) crops hard on vertical — would reframe with face ROI if more time.
 
 ## Audio
-- Measured on `triix-20-let.mp4`: integrated ≈ −13 LUFS (first pass) / BGM lowered to 0.32 for second render; true peak ≈ −1.2 dBTP; no clipping. Mix present for full 18 s.
+- Measured: music+SFX present full 18 s; first-pass integrated ≈ −13 LUFS / TP ≈ −1.2 dBTP (no clipping); BGM then lowered to `data-volume="0.32"` for the delivery render.
