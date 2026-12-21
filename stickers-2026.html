@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Никита 2026 — стикерпак</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #050505;
+      --cream: #f6f1ea;
+      --cream-dim: rgba(246, 241, 234, 0.7);
+      --red: #e11d2e;
+      --red-deep: #9a101c;
+      --panel: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: "Manrope", system-ui, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -8%, rgba(225, 29, 46, 0.22), transparent 55%),
+        linear-gradient(180deg, #141414 0%, #050505 55%, #0d0d0d 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06) 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 60%, rgba(255,255,255,0.04) 0 1px, transparent 2px);
+      background-size: 120px 120px, 160px 160px;
+      animation: grain-drift 20s ease-in-out infinite alternate;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 18px 72px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .brand-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(3.4rem, 14vw, 5.6rem);
+      letter-spacing: 0.04em;
+      line-height: 0.92;
+    }
+
+    .lede {
+      margin: 16px auto 0;
+      max-width: 38ch;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--cream-dim);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease;
+    }
+
+    .cta-primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 8px 0 var(--red-deep), 0 16px 36px rgba(0,0,0,0.4);
+    }
+
+    .cta-ghost {
+      background: var(--panel);
+      color: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .cta:hover { transform: translateY(-2px); }
+    .cta:active { transform: translateY(2px); }
+
+    .sheets {
+      display: grid;
+      gap: 18px;
+      animation: rise 0.85s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sheet {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.45);
+    }
+
+    .sheet img,
+    .tile img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .grid-section {
+      margin-top: 36px;
+      animation: rise 0.95s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .grid-section h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .grid-section .hint {
+      color: var(--cream-dim);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .tile {
+      background: #000;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tile:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(225, 29, 46, 0.55);
+    }
+
+    .tile figcaption {
+      padding: 10px 12px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tile span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--cream-dim);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes grain-drift {
+      from { transform: translate3d(-8px, 0, 0); }
+      to { transform: translate3d(12px, -6px, 0); }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .page { padding-top: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header, .sheets, .grid-section, body::before { animation: none; }
+      .tile:hover, .cta:hover, .cta:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="brand-kicker">Sticker Pack</p>
+      <h1 class="brand">Никита 2026</h1>
+      <p class="lede">Те же надписи и эмоции, что на референсе — только ты: белая обводка, жирный шрифт, красный акцент.</p>
+      <div class="actions">
+        <a class="cta cta-primary" href="stickers/2026/nikita-stickers-sheet-a.jpg" download>Скачать лист 1</a>
+        <a class="cta cta-ghost" href="stickers/2026/nikita-stickers-sheet-b.jpg" download>Скачать лист 2</a>
+      </div>
+    </header>
+
+    <div class="sheets">
+      <figure class="sheet">
+        <img src="stickers/2026/nikita-stickers-sheet-a.jpg" alt="Лист 1: ПРИКИНЬ, ПИЗДЕЦ СОН, МНЕ ПОХУЙ, ВНУТРИ МЕНЯ ВСЕ ОРЕТ" width="1024" height="1024"/>
+      </figure>
+      <figure class="sheet">
+        <img src="stickers/2026/nikita-stickers-sheet-b.jpg" alt="Лист 2: ПУПУПУ, БЕЗ БУБНЕЖА, ЭТО ЖЕ ДОХУЯ, БОМБА" width="1024" height="1024"/>
+      </figure>
+    </div>
+
+    <section class="grid-section">
+      <h2>8 стикеров</h2>
+      <p class="hint">Отдельные файлы 1024×1024 — удобно кидать в Telegram.</p>
+      <div class="grid">
+        <figure class="tile">
+          <img src="stickers/2026/01-prikin.jpg" alt="ПРИКИНЬ!" width="1024" height="1024"/>
+          <figcaption>ПРИКИНЬ!<span>телефон, вау-новость</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="stickers/2026/02-pizdec-son.jpg" alt="ПИЗДЕЦ СОН" width="1024" height="1024"/>
+          <figcaption>ПИЗДЕЦ СОН<span>крокодил на голове</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="stickers/2026/03-mne-pohuy.jpg" alt="МНЕ ПОХУЙ" width="1024" height="1024"/>
+          <figcaption>МНЕ ПОХУЙ<span>кожанка, пофиг</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="stickers/2026/04-vnutri-oret.jpg" alt="ВНУТРИ МЕНЯ ВСЕ ОРЕТ" width="1024" height="1024"/>
+          <figcaption>ВНУТРИ МЕНЯ ВСЕ ОРЕТ<span>спокойный снаружи</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="stickers/2026/05-pupupu.jpg" alt="ПУПУПУ..." width="1024" height="1024"/>
+          <figcaption>ПУПУПУ...<span>думает</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="stickers/2026/06-bez-bubnezha.jpg" alt="БЕЗ БУБНЕЖА" width="1024" height="1024"/>
+          <figcaption>БЕЗ БУБНЕЖА<span>тсс</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="stickers/2026/07-eto-dohuya.jpg" alt="ЭТО ЖЕ ДОХУЯ" width="1024" height="1024"/>
+          <figcaption>ЭТО ЖЕ ДОХУЯ<span>чек-сюрприз</span></figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="stickers/2026/08-bomba.jpg" alt="БОМБА!" width="1024" height="1024"/>
+          <figcaption>БОМБА!<span>подмигивает</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
