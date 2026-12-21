@@ -3,10 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>НАМ С ТОБОЙ БЫЛО КЛАССНО! — коллажи A3</title>
+  <title>Коллажи и Polaroid для печати</title>
   <style>
     :root {
-      --bg: #1c140f;
       --card: #2a1d16;
       --gold: #d4aa48;
       --gold-soft: #f0d48a;
@@ -32,10 +31,17 @@
       font-size: clamp(1.4rem, 3vw, 2.2rem);
       margin: 0 0 8px;
     }
+    h2.section {
+      max-width: 1100px;
+      margin: 40px auto 16px;
+      color: var(--gold-soft);
+      font-weight: 400;
+      font-size: 1.35rem;
+    }
     .sub {
       text-align: center;
       color: var(--muted);
-      margin: 0 0 36px;
+      margin: 0 0 28px;
       font-size: 1rem;
     }
     .grid {
@@ -55,13 +61,12 @@
     article img {
       display: block;
       width: 100%;
-      aspect-ratio: 3508 / 4961;
+      aspect-ratio: 2480 / 3508;
       object-fit: cover;
       background: #111;
     }
-    .body {
-      padding: 18px 18px 22px;
-    }
+    article.a3 img { aspect-ratio: 3508 / 4961; }
+    .body { padding: 18px 18px 22px; }
     h2 {
       margin: 0 0 8px;
       font-size: 1.15rem;
@@ -86,11 +91,7 @@
       font-size: 0.92rem;
     }
     a.btn:hover { filter: brightness(1.05); }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     a.direct {
       color: var(--gold-soft);
       font-family: system-ui, sans-serif;
@@ -108,38 +109,77 @@
 </head>
 <body>
   <h1>НАМ С ТОБОЙ БЫЛО КЛАССНО!</h1>
-  <p class="sub">Три варианта коллажа для печати A3 (300 DPI, JPEG)</p>
+  <p class="sub">Файлы для печати · 300 DPI</p>
 
+  <h2 class="section">Polaroid на A4 — без подписей, с метками для вырезания</h2>
   <div class="grid">
     <article>
+      <img src="/__cursor/assets/polaroids_a4_page1_preview.jpg" alt="A4 лист 1 — Polaroid" />
+      <div class="body">
+        <h2>Лист 1 · A4</h2>
+        <p>4 фото в рамке Polaroid, пустое белое поле снизу, угловые метки для вырезания.</p>
+        <div class="links">
+          <a class="btn" href="/__cursor/assets/polaroids_a4_page1.jpg" download="polaroids-a4-page1.jpg">Скачать JPEG</a>
+          <a class="direct" href="/__cursor/assets/polaroids_a4_page1.jpg" target="_blank" rel="noopener">Прямая ссылка</a>
+        </div>
+      </div>
+    </article>
+    <article>
+      <img src="/__cursor/assets/polaroids_a4_page2_preview.jpg" alt="A4 лист 2 — Polaroid" />
+      <div class="body">
+        <h2>Лист 2 · A4</h2>
+        <p>Ещё 4 Polaroid на одном листе.</p>
+        <div class="links">
+          <a class="btn" href="/__cursor/assets/polaroids_a4_page2.jpg" download="polaroids-a4-page2.jpg">Скачать JPEG</a>
+          <a class="direct" href="/__cursor/assets/polaroids_a4_page2.jpg" target="_blank" rel="noopener">Прямая ссылка</a>
+        </div>
+      </div>
+    </article>
+    <article>
+      <img src="/__cursor/assets/polaroids_a4_page3_preview.jpg" alt="A4 лист 3 — Polaroid" />
+      <div class="body">
+        <h2>Лист 3 · A4</h2>
+        <p>Последнее фото по центру листа.</p>
+        <div class="links">
+          <a class="btn" href="/__cursor/assets/polaroids_a4_page3.jpg" download="polaroids-a4-page3.jpg">Скачать JPEG</a>
+          <a class="direct" href="/__cursor/assets/polaroids_a4_page3.jpg" target="_blank" rel="noopener">Прямая ссылка</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <p class="sub" style="margin-top:20px">
+    <a class="btn" href="/__cursor/assets/polaroids_a4_print.pdf" download="polaroids-a4-print.pdf">Скачать все 3 листа одним PDF</a>
+  </p>
+
+  <h2 class="section">Коллажи A3</h2>
+  <div class="grid">
+    <article class="a3">
       <img src="/__cursor/assets/variant1_classic_a3_preview.jpg" alt="Вариант 1 — классический коллаж" />
       <div class="body">
         <h2>Вариант 1 — Классика</h2>
-        <p>Тёплый фон, золотые рамки вокруг фото и орнаментальная надпись в центре.</p>
+        <p>Тёплый фон, золотые рамки и орнаментальная надпись в центре.</p>
         <div class="links">
           <a class="btn" href="/__cursor/assets/variant1_classic_a3.jpg" download="klassno-variant1-a3.jpg">Скачать A3</a>
           <a class="direct" href="/__cursor/assets/variant1_classic_a3.jpg" target="_blank" rel="noopener">Прямая ссылка</a>
         </div>
       </div>
     </article>
-
-    <article>
+    <article class="a3">
       <img src="/__cursor/assets/variant2_scrapbook_a3_preview.jpg" alt="Вариант 2 — эффект наклеек" />
       <div class="body">
         <h2>Вариант 2 — Наклейки</h2>
-        <p>Каждая фотография «приклеена» на бумагу: белая рамка, тень и декоративный скотч.</p>
+        <p>Каждая фотография «приклеена»: белая рамка, тень и скотч.</p>
         <div class="links">
           <a class="btn" href="/__cursor/assets/variant2_scrapbook_a3.jpg" download="klassno-variant2-scrapbook-a3.jpg">Скачать A3</a>
           <a class="direct" href="/__cursor/assets/variant2_scrapbook_a3.jpg" target="_blank" rel="noopener">Прямая ссылка</a>
         </div>
       </div>
     </article>
-
-    <article>
+    <article class="a3">
       <img src="/__cursor/assets/variant3_storybook_a3_preview.jpg" alt="Вариант 3 — сказочный" />
       <div class="body">
         <h2>Вариант 3 — Сказка</h2>
-        <p>Овальные медальоны сверху и «плёнка» снизу — более праздничный сюжетный разворот.</p>
+        <p>Овальные медальоны и плёночная лента снизу.</p>
         <div class="links">
           <a class="btn" href="/__cursor/assets/variant3_storybook_a3.jpg" download="klassno-variant3-storybook-a3.jpg">Скачать A3</a>
           <a class="direct" href="/__cursor/assets/variant3_storybook_a3.jpg" target="_blank" rel="noopener">Прямая ссылка</a>
@@ -149,8 +189,8 @@
   </div>
 
   <footer>
-    Формат: A3 портрет · 3508×4961 px · 300 DPI.<br />
-    Для печати лучше открывать прямую ссылку на JPEG и сохранять файл без сжатия мессенджером.
+    Polaroid: A4 · 2480×3508 px · 300 DPI · без подписей.<br />
+    Коллажи: A3 · 3508×4961 px · 300 DPI.
   </footer>
 </body>
 </html>
