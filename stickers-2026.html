@@ -9,14 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --ink: #120e0c;
-      --cream: #f4ebe0;
-      --cream-dim: rgba(244, 235, 224, 0.72);
-      --amber: #e8a045;
-      --amber-deep: #b86a1c;
-      --steel: #2a2420;
-      --panel: rgba(244, 235, 224, 0.06);
-      --line: rgba(244, 235, 224, 0.14);
+      --ink: #050505;
+      --cream: #f6f1ea;
+      --cream-dim: rgba(246, 241, 234, 0.7);
+      --red: #e11d2e;
+      --red-deep: #9a101c;
+      --panel: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,9 +25,8 @@
       font-family: "Manrope", system-ui, sans-serif;
       color: var(--cream);
       background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 160, 69, 0.28), transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 80%, rgba(120, 70, 30, 0.25), transparent 50%),
-        linear-gradient(165deg, #1a1410 0%, #0c0a09 48%, #18120e 100%);
+        radial-gradient(ellipse 70% 45% at 50% -8%, rgba(225, 29, 46, 0.22), transparent 55%),
+        linear-gradient(180deg, #141414 0%, #050505 55%, #0d0d0d 100%);
       overflow-x: hidden;
     }
 
@@ -37,19 +35,18 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.35;
+      opacity: 0.25;
       background-image:
-        radial-gradient(circle at 18% 22%, rgba(255,255,255,0.07) 0 1px, transparent 2px),
-        radial-gradient(circle at 72% 38%, rgba(255,255,255,0.05) 0 1px, transparent 2px),
-        radial-gradient(circle at 42% 78%, rgba(255,255,255,0.04) 0 1px, transparent 2px);
-      background-size: 140px 140px, 180px 180px, 120px 120px;
-      animation: grain-drift 22s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06) 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 60%, rgba(255,255,255,0.04) 0 1px, transparent 2px);
+      background-size: 120px 120px, 160px 160px;
+      animation: grain-drift 20s ease-in-out infinite alternate;
     }
 
     .page {
       position: relative;
       z-index: 1;
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 48px 18px 72px;
     }
@@ -57,16 +54,15 @@
     header {
       text-align: center;
       margin-bottom: 28px;
-      animation: rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .brand-kicker {
-      font-family: "Manrope", sans-serif;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--red);
       margin-bottom: 10px;
     }
 
@@ -75,13 +71,11 @@
       font-size: clamp(3.4rem, 14vw, 5.6rem);
       letter-spacing: 0.04em;
       line-height: 0.92;
-      color: var(--cream);
-      text-shadow: 0 8px 40px rgba(232, 160, 69, 0.22);
     }
 
     .lede {
       margin: 16px auto 0;
-      max-width: 36ch;
+      max-width: 38ch;
       font-size: 1.05rem;
       line-height: 1.45;
       color: var(--cream-dim);
@@ -104,13 +98,13 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.95rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .cta-primary {
-      background: var(--amber);
-      color: var(--ink);
-      box-shadow: 0 8px 0 var(--amber-deep), 0 16px 36px rgba(0,0,0,0.35);
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 8px 0 var(--red-deep), 0 16px 36px rgba(0,0,0,0.4);
     }
 
     .cta-ghost {
@@ -122,35 +116,30 @@
     .cta:hover { transform: translateY(-2px); }
     .cta:active { transform: translateY(2px); }
 
-    .cover {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: 0 28px 60px rgba(0,0,0,0.45);
+    .sheets {
+      display: grid;
+      gap: 18px;
       animation: rise 0.85s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .cover img,
-    .pack img,
+    .sheet {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.45);
+    }
+
+    .sheet img,
     .tile img {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    .pack {
-      margin-top: 22px;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #efe6d8;
-      border: 1px solid var(--line);
-      box-shadow: 0 22px 50px rgba(0,0,0,0.4);
-      animation: rise 0.9s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
     .grid-section {
       margin-top: 36px;
-      animation: rise 0.95s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: rise 0.95s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .grid-section h2 {
@@ -168,12 +157,12 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
     .tile {
-      background: var(--panel);
+      background: #000;
       border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
@@ -182,14 +171,14 @@
 
     .tile:hover {
       transform: translateY(-4px) scale(1.01);
-      border-color: rgba(232, 160, 69, 0.45);
+      border-color: rgba(225, 29, 46, 0.55);
     }
 
     .tile figcaption {
       padding: 10px 12px 12px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--cream);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
     .tile span {
@@ -198,46 +187,6 @@
       font-size: 0.75rem;
       font-weight: 500;
       color: var(--cream-dim);
-    }
-
-    .analysis {
-      margin-top: 36px;
-      padding: 22px;
-      border-radius: 18px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      animation: rise 1s 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .analysis h2 {
-      font-family: "Bebas Neue", sans-serif;
-      font-size: 1.6rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-    }
-
-    .analysis p {
-      color: var(--cream-dim);
-      line-height: 1.55;
-      margin-bottom: 10px;
-      max-width: 62ch;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(232, 160, 69, 0.1);
-      color: var(--cream);
-      font-size: 0.78rem;
-      font-weight: 600;
     }
 
     @keyframes rise {
@@ -250,17 +199,13 @@
       to { transform: translate3d(12px, -6px, 0); }
     }
 
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
       .page { padding-top: 32px; }
     }
 
-    @media (max-width: 420px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      header, .cover, .pack, .grid-section, .analysis, body::before { animation: none; }
+      header, .sheets, .grid-section, body::before { animation: none; }
       .tile:hover, .cta:hover, .cta:active { transform: none; }
     }
   </style>
@@ -268,87 +213,60 @@
 <body>
   <div class="page">
     <header>
-      <p class="brand-kicker">Year in chats</p>
+      <p class="brand-kicker">Sticker Pack</p>
       <h1 class="brand">Никита 2026</h1>
-      <p class="lede">Стикерпак по мотивам всех наших чатов за год: лицо 1:1, Спецназ на ёлке, басы, рейтинги и формат 9:16.</p>
+      <p class="lede">Те же надписи и эмоции, что на референсе — только ты: белая обводка, жирный шрифт, красный акцент.</p>
       <div class="actions">
-        <a class="cta cta-primary" href="stickers/2026/nikita-2026-sticker-pack.jpg" download="nikita-2026-sticker-pack.jpg">Скачать сетку 3×3</a>
-        <a class="cta cta-ghost" href="stickers/2026/nikita-2026-pack-cover.jpg" download="nikita-2026-pack-cover.jpg">Обложка пака</a>
+        <a class="cta cta-primary" href="stickers/2026/nikita-stickers-sheet-a.jpg" download>Скачать лист 1</a>
+        <a class="cta cta-ghost" href="stickers/2026/nikita-stickers-sheet-b.jpg" download>Скачать лист 2</a>
       </div>
     </header>
 
-    <figure class="cover">
-      <img
-        src="stickers/2026/nikita-2026-pack-cover.jpg"
-        alt="Обложка стикерпака Никита 2026"
-        width="1024"
-        height="1024"
-      />
-    </figure>
-
-    <figure class="pack">
-      <img
-        src="stickers/2026/nikita-2026-sticker-pack.jpg"
-        alt="Сетка из девяти 3D-стикеров Никиты по темам чатов 2026"
-        width="1024"
-        height="1024"
-      />
-    </figure>
+    <div class="sheets">
+      <figure class="sheet">
+        <img src="stickers/2026/nikita-stickers-sheet-a.jpg" alt="Лист 1: ПРИКИНЬ, ПИЗДЕЦ СОН, МНЕ ПОХУЙ, ВНУТРИ МЕНЯ ВСЕ ОРЕТ" width="1024" height="1024"/>
+      </figure>
+      <figure class="sheet">
+        <img src="stickers/2026/nikita-stickers-sheet-b.jpg" alt="Лист 2: ПУПУПУ, БЕЗ БУБНЕЖА, ЭТО ЖЕ ДОХУЯ, БОМБА" width="1024" height="1024"/>
+      </figure>
+    </div>
 
     <section class="grid-section">
-      <h2>9 сцен</h2>
-      <p class="hint">Каждый стикер — отдельный файл 1024×1024. Подпись — как в чатах.</p>
+      <h2>8 стикеров</h2>
+      <p class="hint">Отдельные файлы 1024×1024 — удобно кидать в Telegram.</p>
       <div class="grid">
         <figure class="tile">
-          <img src="stickers/2026/01-ai-face.jpg" alt="Стикер: диалог с ИИ про лицо" width="1024" height="1024"/>
-          <figcaption>Лицо 1:1!<span>вечный фидбек нейросети</span></figcaption>
+          <img src="stickers/2026/01-prikin.jpg" alt="ПРИКИНЬ!" width="1024" height="1024"/>
+          <figcaption>ПРИКИНЬ!<span>телефон, вау-новость</span></figcaption>
         </figure>
         <figure class="tile">
-          <img src="stickers/2026/02-adapt-wand.jpg" alt="Стикер: адаптируй под меня" width="1024" height="1024"/>
-          <figcaption>Адаптируй под меня<span>референс → мой образ</span></figcaption>
+          <img src="stickers/2026/02-pizdec-son.jpg" alt="ПИЗДЕЦ СОН" width="1024" height="1024"/>
+          <figcaption>ПИЗДЕЦ СОН<span>крокодил на голове</span></figcaption>
         </figure>
         <figure class="tile">
-          <img src="stickers/2026/03-viral-views.jpg" alt="Стикер: вирусные просмотры" width="1024" height="1024"/>
-          <figcaption>999к просмотров<span>Reels / карусели / охваты</span></figcaption>
+          <img src="stickers/2026/03-mne-pohuy.jpg" alt="МНЕ ПОХУЙ" width="1024" height="1024"/>
+          <figcaption>МНЕ ПОХУЙ<span>кожанка, пофиг</span></figcaption>
         </figure>
         <figure class="tile">
-          <img src="stickers/2026/04-spetsnaz-yolka.jpg" alt="Стикер: Спецназ на ёлке" width="1024" height="1024"/>
-          <figcaption>Наш Спецназ на ёлке<span>новогодний мерч сериала</span></figcaption>
+          <img src="stickers/2026/04-vnutri-oret.jpg" alt="ВНУТРИ МЕНЯ ВСЕ ОРЕТ" width="1024" height="1024"/>
+          <figcaption>ВНУТРИ МЕНЯ ВСЕ ОРЕТ<span>спокойный снаружи</span></figcaption>
         </figure>
         <figure class="tile">
-          <img src="stickers/2026/05-more-bass.jpg" alt="Стикер: больше басов" width="1024" height="1024"/>
-          <figcaption>Больше басов!<span>СОБР-ремиксы и Suno</span></figcaption>
+          <img src="stickers/2026/05-pupupu.jpg" alt="ПУПУПУ..." width="1024" height="1024"/>
+          <figcaption>ПУПУПУ...<span>думает</span></figcaption>
         </figure>
         <figure class="tile">
-          <img src="stickers/2026/06-ratings-rain.jpg" alt="Стикер: рейтинги" width="1024" height="1024"/>
-          <figcaption>Рейтинги пришли<span>серия, цифры, праздник</span></figcaption>
+          <img src="stickers/2026/06-bez-bubnezha.jpg" alt="БЕЗ БУБНЕЖА" width="1024" height="1024"/>
+          <figcaption>БЕЗ БУБНЕЖА<span>тсс</span></figcaption>
         </figure>
         <figure class="tile">
-          <img src="stickers/2026/07-glasses-lock.jpg" alt="Стикер: очки" width="1024" height="1024"/>
-          <figcaption>Очки — узнаваемость<span>Marc Jacobs, взгляд 1:1</span></figcaption>
+          <img src="stickers/2026/07-eto-dohuya.jpg" alt="ЭТО ЖЕ ДОХУЯ" width="1024" height="1024"/>
+          <figcaption>ЭТО ЖЕ ДОХУЯ<span>чек-сюрприз</span></figcaption>
         </figure>
         <figure class="tile">
-          <img src="stickers/2026/08-format-916.jpg" alt="Стикер: формат 9:16" width="1024" height="1024"/>
-          <figcaption>Формат 9:16<span>Stories / Reels / телефон</span></figcaption>
+          <img src="stickers/2026/08-bomba.jpg" alt="БОМБА!" width="1024" height="1024"/>
+          <figcaption>БОМБА!<span>подмигивает</span></figcaption>
         </figure>
-        <figure class="tile">
-          <img src="stickers/2026/09-winter-fact.jpg" alt="Стикер: зимний фак" width="1024" height="1024"/>
-          <figcaption>Держи фак<span>шуба, кубанка, фирменный жест</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="analysis">
-      <h2>Откуда это выросло</h2>
-      <p>По чатам 2026 это не «помощь с кодом», а конвейер личного бренда: ИИ-фото «под меня», вирусные посты, рейтинги «Наш Спецназ», клубные басы и новогодний мерч.</p>
-      <p>Тон командный и короткий: пока лицо и комплекция не 1:1 — переделывай. Стиль пака тот же, что у прошлого Minecraft-набора: Pixar/chibi 3D, сетка 3×3.</p>
-      <div class="chips">
-        <span class="chip">Адаптируй под меня</span>
-        <span class="chip">Лицо 1:1</span>
-        <span class="chip">Наш Спецназ</span>
-        <span class="chip">Больше басов</span>
-        <span class="chip">9:16</span>
-        <span class="chip">@vasilevskiinikita</span>
       </div>
     </section>
   </div>
