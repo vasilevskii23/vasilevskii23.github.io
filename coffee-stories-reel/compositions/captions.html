@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      background: transparent;
+      pointer-events: none;
+    }
+    .cap-group {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 1048px;
+      width: auto;
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 14px 18px;
+      max-width: 936px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      background: rgba(0, 0, 0, 0.38);
+      border-radius: 10px;
+    }
+    .cap-word {
+      font-family: "Archivo Black", sans-serif;
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 10px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+    .cap-word.emph {
+      color: #ffd700;
+      font-size: 64px;
+    }
+    .cap-word.mega {
+      color: #ffd700;
+      font-size: 72px;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="g0" class="clip cap-group" data-start="0.85" data-duration="1.5" data-track-index="0" style="z-index: 1">
+      <div class="cap-line" id="g0-line">
+        <span id="g0w0" class="cap-word">Я</span>
+        <span id="g0w1" class="cap-word">че-то</span>
+        <span id="g0w2" class="cap-word">не</span>
+        <span id="g0w3" class="cap-word emph">понял</span>
+      </div>
+    </div>
+
+    <div id="g1" class="clip cap-group" data-start="2.35" data-duration="0.95" data-track-index="0" style="z-index: 2">
+      <div class="cap-line" id="g1-line">
+        <span id="g1w0" class="cap-word">Я</span>
+        <span id="g1w1" class="cap-word emph">сегодня</span>
+      </div>
+    </div>
+
+    <div id="g2" class="clip cap-group" data-start="3.4" data-duration="1.1" data-track-index="0" style="z-index: 3">
+      <div class="cap-line" id="g2-line">
+        <span id="g2w0" class="cap-word emph">кофе</span>
+        <span id="g2w1" class="cap-word">с</span>
+        <span id="g2w2" class="cap-word emph">корицей</span>
+      </div>
+    </div>
+
+    <div id="g3" class="clip cap-group" data-start="4.55" data-duration="1.7" data-track-index="0" style="z-index: 4">
+      <div class="cap-line" id="g3-line">
+        <span id="g3w0" class="cap-word mega">зря</span>
+        <span id="g3w1" class="cap-word">пил</span>
+        <span id="g3w2" class="cap-word">что</span>
+        <span id="g3w3" class="cap-word">ли?</span>
+      </div>
+    </div>
+
+    <div id="g4" class="clip cap-group" data-start="6.7" data-duration="1.65" data-track-index="0" data-beat="cta" style="z-index: 5">
+      <div class="cap-line" id="g4-line">
+        <span id="g4w0" class="cap-word mega">Срочно</span>
+        <span id="g4w1" class="cap-word">в</span>
+        <span id="g4w2" class="cap-word emph">сторис</span>
+      </div>
+    </div>
+
+    <div id="g5" class="clip cap-group" data-start="9.9" data-duration="1.4" data-track-index="0" style="z-index: 6">
+      <div class="cap-line" id="g5-line">
+        <span id="g5w0" class="cap-word">на</span>
+        <span id="g5w1" class="cap-word emph">ссылку</span>
+        <span id="g5w2" class="cap-word">вот</span>
+        <span id="g5w3" class="cap-word">эту</span>
+      </div>
+    </div>
+
+    <div id="g6" class="clip cap-group" data-start="11.25" data-duration="2.1" data-track-index="0" data-beat="spam" style="z-index: 7">
+      <div class="cap-line" id="g6-line">
+        <span id="g6w0" class="cap-word">нажать</span>
+        <span id="g6w1" class="cap-word mega">много-много</span>
+        <span id="g6w2" class="cap-word emph">раз</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function slamWords(lineSel, wordIds, localStart, localEnd, modes) {
+      wordIds.forEach((id, i) => {
+        const el = "#" + id;
+        const t = localStart + i * 0.07;
+        const mode = modes[i % modes.length];
+        if (mode === "up") {
+          tl.fromTo(
+            el,
+            { y: -80, opacity: 0, filter: "blur(6px)" },
+            { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "back.out(1.7)" },
+            t,
+          );
+        } else if (mode === "left") {
+          tl.fromTo(el, { x: -160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, t);
+        } else if (mode === "right") {
+          tl.fromTo(el, { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, t);
+        } else {
+          tl.fromTo(el, { scale: 0.45, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.1)" }, t);
+        }
+      });
+      const exitAt = localEnd - 0.12;
+      tl.to(lineSel + " .cap-word", { opacity: 0, duration: 0.1, ease: "power2.in" }, exitAt);
+    }
+
+    slamWords("#g0-line", ["g0w0", "g0w1", "g0w2", "g0w3"], 0.85, 2.35, ["scale", "left", "right", "up"]);
+    slamWords("#g1-line", ["g1w0", "g1w1"], 2.35, 3.3, ["left", "scale"]);
+    slamWords("#g2-line", ["g2w0", "g2w1", "g2w2"], 3.4, 4.5, ["scale", "left", "scale"]);
+    slamWords("#g3-line", ["g3w0", "g3w1", "g3w2", "g3w3"], 4.55, 6.25, ["scale", "up", "left", "right"]);
+    slamWords("#g4-line", ["g4w0", "g4w1", "g4w2"], 6.7, 8.35, ["scale", "left", "scale"]);
+    slamWords("#g5-line", ["g5w0", "g5w1", "g5w2", "g5w3"], 9.9, 11.3, ["left", "scale", "right", "up"]);
+    slamWords("#g6-line", ["g6w0", "g6w1", "g6w2"], 11.25, 13.35, ["up", "scale", "scale"]);
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
