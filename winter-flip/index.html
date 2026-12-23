@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#1a120f"/>
+<meta name="description" content="Зимний кадр: высокое телосложение, обе руки подняты"/>
+<title>Зима · Dual Flip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #140f0d;
+  --snow: #f4efe8;
+  --red: #c4122f;
+  --pine: #1f3a2a;
+  --mute: #8a7f76;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Manrope, system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(196,18,47,0.28), transparent 55%),
+    linear-gradient(180deg, #241816 0%, var(--ink) 48%, #0c0908 100%);
+  color: var(--snow);
+  min-height: 100vh;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 56px; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.mark {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+  color: #e8d8cc;
+}
+.back { color: #f0c8d0; text-decoration: none; font-size: 13px; font-weight: 600; }
+.hero {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .hero { grid-template-columns: minmax(240px, 420px) 1fr; }
+}
+.frame {
+  background: #0a0706;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  max-width: 420px;
+  margin: 0 auto;
+  width: 100%;
+}
+.frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  background: #0a0706;
+}
+@media (max-width: 859px) {
+  .frame img { max-height: 56vh; width: auto; max-width: 100%; margin: 0 auto; }
+  .copy h1 { font-size: clamp(40px, 12vw, 56px); }
+}
+.copy h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(48px, 12vw, 92px);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.copy h1 em { font-style: normal; color: #ff4d6a; }
+.copy p {
+  margin-top: 12px;
+  max-width: 34ch;
+  color: #cbbfb6;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.cta {
+  display: inline-flex;
+  padding: 11px 16px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.cta-main { background: #fff; color: var(--red); }
+.cta-ghost { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
+.compare {
+  margin-top: 40px;
+}
+.compare h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 32px;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.compare > p { color: var(--mute); margin-bottom: 16px; font-size: 14px; }
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+.shot-frame { background: #0a0706; overflow: hidden; }
+.shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.cap {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9aaa0;
+}
+.footer { margin-top: 28px; color: #6f655e; font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="mark">Vasilevskii · Winter</div>
+    <a class="back" href="../index.html">← АКТЕРИЩЕ</a>
+  </header>
+
+  <section class="hero">
+    <div class="frame">
+      <img src="photo.jpg" alt="Зимний кадр: мужчина в белой шубе, обе руки подняты" width="720" height="1280"/>
+    </div>
+    <div class="copy">
+      <h1>Dual<br/><em>Flip</em></h1>
+      <p>Переснято под ваш рост и комплекцию: полный рост, обе руки вверх, средний палец на обеих.</p>
+      <div class="cta-row">
+        <a class="cta cta-main" href="photo.jpg" download="winter-dual-flip.jpg">Скачать кадр</a>
+        <a class="cta cta-ghost" href="#compare">Референсы</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare">
+    <h2>Референсы → Результат</h2>
+    <p>Внешность с вашего портрета, сцена и зимний лук — с исходного фото у двери.</p>
+    <div class="grid">
+      <figure class="shot">
+        <div class="shot-frame"><img src="reference.jpg" alt="Портрет для идентичности" loading="lazy"/></div>
+        <figcaption class="cap">Внешность</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame"><img src="style-reference.jpg" alt="Стилевой зимний референс" loading="lazy"/></div>
+        <figcaption class="cap">Сцена</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame"><img src="photo.jpg" alt="Готовый зимний кадр" loading="lazy"/></div>
+        <figcaption class="cap">Результат</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <p class="footer">vasilevskii23.github.io/winter-flip/</p>
+</main>
+</body>
+</html>
